@@ -3980,96 +3980,26 @@ h1.tagline,
 .form-done h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
 
 /* --- Webshop: tegels naar cremerie-alijs.be --- */
-/* Feestdagen bovenaan (foto boven, kleurvlak onder), daaronder literpotten en ijstaarten */
-.shop-grid .tile-feest,
-.shop-grid .tile-sint,
+/* Feestdagen bovenaan over de volle breedte (foto links), daaronder literpotten en ijstaarten */
 .shop-grid .tile-ijs,
-.shop-grid .tile-taart { grid-column: span 3; }
-.shop-grid .tile-ijs,
-.shop-grid .tile-taart { min-height: 17rem; }
-.shop-grid .tile-feest { background: var(--brand-red); color: var(--brand-white); }
-.shop-grid .tile-sint { background: var(--brand-navy); color: var(--brand-white); }
-.shop-grid .tile-feest.tile-has-photo,
-.shop-grid .tile-sint.tile-has-photo { padding-top: 17rem; }
-.shop-grid .tile-feest .tile-photo,
-.shop-grid .tile-sint .tile-photo { height: 16rem; bottom: auto; }
-.shop-grid .tile-feest.tile-has-photo::before,
-.shop-grid .tile-sint.tile-has-photo::before { background: linear-gradient(to bottom, rgba(40, 20, 10, 0.35), rgba(40, 20, 10, 0) 30%); }
-/* Na Sinterklaas: eindejaar alleen over de volle breedte, foto links */
-.shop-grid:has(.tile-sint[hidden]) .tile-feest { grid-column: span 6; padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-left: calc(50% + clamp(1.25rem, 2.5vw, 2rem)); min-height: 20rem; }
-.shop-grid:has(.tile-sint[hidden]) .tile-feest .tile-photo { width: 50%; height: 100%; }
+.shop-grid .tile-taart { grid-column: span 3; min-height: 17rem; }
+.shop-grid .tile-feest { grid-column: span 6; min-height: 20rem; background: var(--brand-red); color: var(--brand-white); }
+.shop-grid .tile-feest.tile-has-photo { padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-left: calc(50% + clamp(1.25rem, 2.5vw, 2rem)); }
+.shop-grid .tile-feest .tile-photo { width: 50%; height: 100%; bottom: auto; }
+.shop-grid .tile-feest.tile-has-photo::before { background: linear-gradient(to bottom, rgba(40, 20, 10, 0.35), rgba(40, 20, 10, 0) 30%); }
 .shop-grid .tile-bezoek { grid-column: span 6; min-height: 0; flex-direction: row; align-items: center; gap: 1.5rem; }
 .shop-grid .tile-bezoek p { flex: 1; max-width: none; }
 @media (max-width: 60rem) {
-  .shop-grid .tile-feest,
-  .shop-grid .tile-sint,
   .shop-grid .tile-ijs,
   .shop-grid .tile-taart { grid-column: span 1; grid-row: span 1; }
-  .shop-grid .tile-feest.tile-has-photo,
-  .shop-grid .tile-sint.tile-has-photo { padding-top: 13rem; }
-  .shop-grid .tile-feest .tile-photo,
-  .shop-grid .tile-sint .tile-photo { height: 12rem; }
-  .shop-grid:has(.tile-sint[hidden]) .tile-feest { grid-column: span 2; }
+  .shop-grid .tile-feest { grid-column: span 2; grid-row: span 1; }
   .shop-grid .tile-bezoek { grid-column: span 2; }
 }
 @media (max-width: 34rem) {
   .shop-grid .tile { grid-column: span 1 !important; }
-  .shop-grid:has(.tile-sint[hidden]) .tile-feest { padding-top: 13rem; padding-left: clamp(1.25rem, 2.5vw, 2rem); }
-  .shop-grid:has(.tile-sint[hidden]) .tile-feest .tile-photo { width: 100%; height: 12rem; }
+  .shop-grid .tile-feest.tile-has-photo { padding-top: 13rem; padding-left: clamp(1.25rem, 2.5vw, 2rem); }
+  .shop-grid .tile-feest .tile-photo { width: 100%; height: 12rem; }
   .shop-grid .tile-bezoek { flex-direction: column; align-items: stretch; }
-}
-
-/* ==========================================================================
-   Sinterklaas: kleine verwijzing boven het feestblok (tot en met 6/12)
-   ========================================================================== */
-.section-sint {
-  background: var(--bg-main);
-  padding-top: clamp(1rem, 4vw, 2rem);
-  padding-bottom: 0;
-  transition: background-color var(--theme-transition);
-}
-
-.sint-card {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
-  padding: clamp(0.75rem, 2vw, 1rem);
-  padding-right: clamp(1rem, 3vw, 2rem);
-  border-radius: clamp(1.25rem, 3vw, 2rem);
-  background: radial-gradient(circle at 90% 20%, #2e3170 0%, transparent 55%), var(--brand-navy);
-  color: var(--brand-white);
-  text-decoration: none;
-  transition: transform 0.4s var(--ease-out-back), box-shadow 0.3s;
-}
-
-.sint-card:hover,
-.sint-card:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 40px -22px rgba(0, 0, 0, 0.5);
-}
-
-.sint-photo {
-  flex: 0 0 auto;
-  width: clamp(7rem, 16vw, 10rem);
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: clamp(0.9rem, 2vw, 1.4rem);
-}
-
-.sint-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
-.sint-text .section-badge { background: var(--brand-red); color: var(--brand-white); margin-bottom: 0.2rem; }
-.sint-title { font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.15; }
-.sint-lead { font-size: 0.98rem; opacity: 0.95; }
-
-.btn-sint { flex: 0 0 auto; background: var(--brand-golden); color: var(--brand-chocolate); }
-.sint-card:hover .btn-sint { background: var(--brand-white); }
-
-@media (max-width: 40rem) {
-  .sint-card { flex-wrap: wrap; padding-right: clamp(0.75rem, 2vw, 1rem); }
-  .sint-photo { width: 100%; aspect-ratio: 2 / 1; object-position: center 15%; }
-  .sint-text { flex: 1 1 100%; padding-inline: 0.25rem; }
-  .btn-sint { flex: 1 1 100%; justify-content: center; }
 }
 
 /* ==========================================================================
